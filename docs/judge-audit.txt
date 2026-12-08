@@ -1,15 +1,24 @@
-ChainProof 자체 감사 기록 · Solana Devnet
+ChainProof security self-assessment | Solana Devnet
 
-거래 통제
-발행은 승인 수량, 수취 계정, 만료와 승인 사용 여부를 확인한다. 지급은 별도 기안·결재·집행, 승인과 문서 해시, 수취 allowlist, 사업 및 항목 한도, 실행 대기를 확인한다. 감사자는 대기 중 지급을 취소할 수 있다.
-Devnet 시연에서 1,200 발행 요청 거부(6007), 승인된 1,000 발행, 재사용 거부(6002), 12,000 설치비와 3,000 계측비 지급, 추가 500 계측비 거부(6012), 감사자 취소를 확인했다. /#evidence에서 거래 원본, 관측 슬롯, 대사 결과를 비교할 수 있다. /judge의 실습에는 각 결과에 짝지은 Devnet 확정 거래가 있다. 자기 결재(6001), 허용 목록 밖 수취인(6009), 지급 승인 재사용(6002)의 프로그램 오류는 devnet-judge-proofs.json에서 거래 서명과 확인할 수 있다. 체험 자체는 탭별 모의 진행이다.
-정상 지급 두 건은 결재부터 집행까지 각각 37초가 걸렸다. 지급 조건은 결재 후 150 슬롯이다. 별도 100 TEST-USD 요청에서는 공개 화면의 실행 대기 경보를 슬롯 525827128에서 관측했다. 감사자 취소는 실행 가능 슬롯 525827222보다 20 슬롯 앞서 확정됐고, 취소 전후 금고는 5,000 TEST-USD였다. devnet-waiting-cancellation.json에 기안, 결재, 공개 경보와 취소의 영수증을 수록했다.
+TRANSACTION CONTROLS
 
-업그레이드 권한
-프로그램 4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ의 업그레이드 권한을 Squads v4 Vault 7jo6TNDSjn2tX8jb3UpwcS4xzPA2oTaJW63rxzhqSDPZ (인덱스 0)로 이전했다. 멀티시그 Cw2Tth8wa75NcPfs3zxR9seds3xugRPwjvyJyQn8FLmu의 이전 시 설정은 정족수 2-of-3, 승인 도달 후 24시간 대기, 서명자 전원 제안·투표·실행, 별도 설정 권한 없음이었다.
-권한 계정 7jo6TN…qSDPZ는 Squads Vault PDA다. 이전은 KST 23:35:20의 확정 슬롯 525821843에서 확인했다. 공개 업그레이드 거버넌스 화면은 최신 수집된 확정 구성과 대기 중인 제안을 표시한다. 이전 전후 프로그램 배포 슬롯은 525803231, 실행 바이너리 SHA-256은 6df5f959aa6dcee12834464d0778b2123c840e3e7a269e8a0cc916adfc4db07f로 같았다. 승인 후 실제 프로그램을 다시 업그레이드하는 절차는 후속 리허설 범위다.
-이전 거래 https://explorer.solana.com/tx/36cPRmT77ZqTMX59MWmfTBQx66WCHdik8CYqREfyVrezHVSubDMTKqnzpWHfrU8aXtVMVGGNUDnVQvqqwT6dpCQ8?cluster=devnet
+Issuance checks the approved amount, destination account, expiry, and whether the approval was already used. Payouts check independent request, approval, and execution roles; approval and document hashes; the recipient allowlist; project and line-item limits; and the execution delay. An auditor can cancel a payout while it is waiting.
 
-공동 승인 이후에 남는 신뢰와 검토 방법
-현재 배포 코드에는 거래 권한 분리가 적용된다. 원장은 다른 지급 기안이 같은 청구서 해시를 쓰면 검토 경보를 남긴다. 현재 배포 프로그램은 해시별 누적 승인 한도를 강제하지 않는다. 공동 승인과 실행 대기 후에는 거버넌스가 코드를 변경할 수 있다. 서명자 독립성, Squads 프로그램과 Solana 네트워크, 청구서의 오프체인 사실 확인, 초기 allowlist와 한도 설정을 신뢰한다. 온체인 기록은 테스트 토큰 이동과 통제 증빙에 해당한다. 실시간 수집이 지연될 때는 마지막 확정 기록 또는 출처를 표시한 재생 자료를 사용할 수 있다.
-검토용 소스 스냅샷의 Git 커밋과 파일 해시는 SHA256SUMS에서 확인할 수 있다. 스냅샷에는 검토용 체인 원본, 테스트 코드와 검증 안내를 포함한다. 이 문서는 ChainProof 팀의 자체 검토 기록이다.
+The Devnet demonstration recorded a rejected 1,200-unit issuance request (6007), an approved 1,000-unit issuance, rejected approval reuse (6002), a 12,000 TEST-USD installation payout, a 3,000 TEST-USD metering payout, a rejected additional 500 TEST-USD metering request (6012), and auditor cancellation. Compare the original transactions, observation slots, and reconciliation results in the evidence view. The reviewer exercise at /judge is simulated independently in each browser tab. Corresponding finalized Devnet signatures, including the rejection of self-approval (6001), an unlisted recipient (6009), and reused payout approval (6002), are in demo/fixtures/devnet-judge-proofs.json.
+
+Both successful demo payouts took 37 seconds from approval to execution in these observations. The on-chain requirement is 150 slots after approval, not a fixed number of seconds. In a separate 100 TEST-USD request, the waiting alert was observed at slot 525827128. Cancellation finalized 20 slots before eligibility at slot 525827222, and the vault balance remained 5,000 TEST-USD. See demo/fixtures/devnet-waiting-cancellation.json for the request, approval, alert, and cancellation receipts.
+
+UPGRADE AUTHORITY
+
+Upgrade authority for program 4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ was transferred to Squads v4 vault 7jo6TNDSjn2tX8jb3UpwcS4xzPA2oTaJW63rxzhqSDPZ (index 0). At the time of transfer, multisig Cw2Tth8wa75NcPfs3zxR9seds3xugRPwjvyJyQn8FLmu required 2 of 3 members and a 24-hour delay after approval. All three members could propose, vote, and execute; there was no separate configuration authority.
+
+The authority is the Squads vault PDA. The transfer was confirmed at slot 525821843, at 23:35:20 KST on November 24, 2026. The governance UI shows the latest collected finalized configuration and pending proposals. The deployment slot, 525803231, and executable SHA-256, 6df5f959aa6dcee12834464d0778b2123c840e3e7a269e8a0cc916adfc4db07f, matched before and after the authority transfer. A full rehearsal of a new program upgrade through that vault is still pending.
+
+Devnet authority transfer:
+https://explorer.solana.com/tx/36cPRmT77ZqTMX59MWmfTBQx66WCHdik8CYqREfyVrezHVSubDMTKqnzpWHfrU8aXtVMVGGNUDnVQvqqwT6dpCQ8?cluster=devnet
+
+REMAINING TRUST AND HOW TO REVIEW
+
+The deployed program separates transaction roles. The ledger alerts when separate payout requests reuse an invoice hash, but the deployed program does not enforce a cumulative approval cap per invoice hash. Governance can change the code after the required approvals and timelock. The prototype assumes independent signers, the correctness of the Squads program and Solana network, off-chain verification of invoices, and correctly configured initial recipients and limits. The on-chain record establishes test-token movement and control outcomes. If live collection is delayed, use the last finalized records or a replay with its provenance shown.
+
+The original review archive's SHA256SUMS identifies its source commit and package hashes. This public review repository includes the relevant chain fixtures, test code, and verification instructions; translated documentation is not part of the original archive checksum. This is the project team's own review, not an independent audit.

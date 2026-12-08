@@ -1,9 +1,11 @@
-# 3분 시연
+# Three-minute demo walkthrough
 
-1. 첫 화면에서 출처 표시를 확인한다. 사업비 20,000 TEST-USD를 입금하고 설치업체에 12,000을 집행한 시점으로 이동한다. 금고 잔액 8,000과 설치 사용량을 보여준다.
-2. 발행 탭에서 동일한 승인 계정의 1,200 요청 거부, 1,000 정상 발행, 승인 재사용 거부를 차례로 연다. 발행 수량은 TEST-USD 집행 지표와 분리된다.
-3. 계측비 3,000 확인 중 구간을 열고 잔액과 확정액을 확인한다. 확정 구간으로 이동하면 집행 15,000, 잔액 5,000, 계측 잔여 한도 0이 표시된다. 추가 500 요청의 한도 거부를 열고 수치가 유지되는 것을 보여준다.
-4. 동일 지급에서 approval ID, 청구 문서 해시, 명령 위치와 원본 JSON을 연다. 슬롯을 고정해 `evidence.json`과 `review.csv`를 받는다.
-5. 운영 콘솔에 조직별로 로그인한다. 기안자와 결재자가 각자의 시험 지갑을 연결한다. 실행 대기 지급과 감사 취소, 다른 조직 범위 접근의 거부를 확인한다.
+[Watch the recorded demo (2:59)](https://youtu.be/-cyzyfQ6Pdw).
 
-감사 증빙의 금고 통제 비교에서 [로컬 검증기 원본](../demo/fixtures/vault-comparison-localnet.json)을 재생한다. 같은 시험 서명·금액·수취 계정에서 단일 소유 금고의 잔액은 20,000에서 0으로 줄고, PDA 소유 금고는 이체가 거부되어 20,000을 유지한다.
+1. Check the data source shown on the opening screen. Move to the point just after the project receives 20,000 TEST-USD and pays 12,000 to the installation vendor. The vault holds 8,000 TEST-USD, and the installation line shows the payment against its limit.
+2. In Issuance, open the rejected 1,200-unit request, the approved 1,000-unit issuance, and the rejected reuse of that approval. Issuance units are reported separately from TEST-USD payouts.
+3. Open the 3,000 TEST-USD metering payment while it is confirmed but not yet finalized. Advance to finalization: settled payouts total 15,000, the vault holds 5,000, and the remaining metering limit is zero. Open the rejected additional 500 TEST-USD request and confirm the settled totals remain unchanged.
+4. Open the approval ID, invoice document hash, instruction position, and raw transaction JSON for the payment. Pin the slot and download `evidence.json` and `review.csv`.
+5. Sign into the Operations Console with the test organization accounts. The requester and approver connect their own test wallets. Review a payout waiting for execution, cancellation by the auditor, and denial of cross-organization access.
+
+For the vault-control comparison, replay the [Localnet capture](../demo/fixtures/vault-comparison-localnet.json). Under the same test signer, amount, and destination, the single-owner vault went from 20,000 to zero; the PDA-owned vault rejected the transfer and kept its 20,000 balance. This comparison was run on Localnet, not Devnet.

@@ -1,6 +1,6 @@
-# 검증과 자체 보안 검토
+# Verification and security self-assessment
 
-## 실행 명령
+## Verification commands
 
 ```sh
 SQLX_OFFLINE=true cargo +1.99.0 clippy --manifest-path apps/indexer/Cargo.toml --locked --all-targets -- -D warnings
@@ -10,46 +10,48 @@ corepack pnpm --filter @chainproof/web typecheck
 corepack pnpm --filter @chainproof/web test
 ```
 
-PostgreSQL 통합 테스트는 전용 데이터베이스 URL을 `CHAINPROOF_TEST_DATABASE_URL`과 `CHAINPROOF_LEDGER_TEST_DATABASE_URL`로 받는다. 메타데이터를 확인할 때는 마이그레이션된 시험 DB에 `SQLX_OFFLINE=false cargo sqlx prepare --check -- --all-targets --locked`를 실행한다. 작업 위치는 `apps/indexer`다.
+For PostgreSQL integration tests, point `CHAINPROOF_TEST_DATABASE_URL` and `CHAINPROOF_LEDGER_TEST_DATABASE_URL` at dedicated test databases. From `apps/indexer`, run `SQLX_OFFLINE=false cargo sqlx prepare --check -- --all-targets --locked` against a migrated test database to verify SQLx metadata.
 
-## Playwright 기능 검증
+## Browser and Localnet coverage
 
-GitHub Actions의 `web`과 `oidc` 작업을 PR과 main에서 실행한다. 두 작업 모두 종합 필수 검사인 `gate`에 포함된다. CI는 Next.js 프로덕션 빌드와 전용 PostgreSQL을 사용한다. Localnet 작업은 별도 Keycloak 두 realm과 실제 Solana 로컬 검증기를 띄우고 실행 때마다 시험 계정과 키를 생성한다.
+The original project's CI runs the `web` and `oidc` jobs on PRs and main as part of the `gate` check. It uses a production Next.js build and dedicated PostgreSQL. The Localnet job starts two Keycloak realms and a real Solana test validator and generates disposable accounts and keys for each run. GitHub Actions are disabled in this public review snapshot.
 
-| 기능 | 실행 경로와 확인 항목 |
+| Area | What was checked |
 | --- | --- |
-| 모니터링·자금흐름 | 집계와 항목 한도, 차트 기간 좁히기, 항목·계정·연결선 필터, 경보에서 거래 원본 열기, 로딩·오류·재시도·빈 결과, 모바일 화면 |
-| 발행·경보·감사 재생 | 시간축 재생·일시 정지·이전·다음, 확정 전후와 거부 후 (집행액·잔액 유지), 발행 승인 및 거부 상세, JSON·CSV 다운로드, Localnet 금고 비교 원본 |
-| 실시간 화면 | 브라우저 SSE 재연결과 스냅샷 갱신, 수집 지연 시 재생 전환, 이동하는 자금흐름 점, 데이터 강조, 일시 정지와 시스템 모션 감소 |
-| 심사위원 체험 | 별도의 브라우저 세션에서 잔액과 승인 상태 격리, 정상 처리, 실행 대기, 항목 한도 거부, 감사자 취소, 초기화, Devnet 도구와 검토 자료 진입 |
-| 공개 콘솔 보안과 증빙 | 응답별 script nonce, 무허가 인라인 스크립트 차단, 브라우저 permissions 정책, 합쳐진 승인 행과 독립 서명자, 변경 없는 heartbeat와 확정 원본 요청 한 번, 모바일 상세 접근 |
-| 사용자 멀티시그 | Squads Devnet 설정 검토, 서명자 검증, 지갑 서명 거절, 지갑·임시 생성 키의 두 서명, 전송한 설정과 확정 계정 대조, RPC 제한 후 같은 서명 재확인 |
-| 인증·지갑 | 두 실제 realm의 로그인, 세션 쿠키와 로그아웃, 교차 조직 조회·증빙·SSE·감사 거부, CSRF, 임시 SIWS 지갑 연결·해제·nonce 재사용 거부, 시험 키 파일, Wallet Standard 연동 |
-| 기관 운영 | 서로 다른 관리자의 팀 등록·구성원·사업 배정·임시 권한 부여·회수, 실효 권한과 감사 이력, 역할 회수 후 화면 상태, 프로젝트 범위 토큰과 중복 기록, 실제 감사자 경보 검토 |
-| Localnet 거래 | 서로 다른 브라우저 계정의 기안·결재·집행, 발행 및 지급의 확정 영수증, 청구 대사, 대기 지급 취소와 재집행 거부, 온체인 역할 교체 후 이전 키 거부 |
+| Monitoring and flows | Aggregates and line-item limits, chart time range, flow filters, raw transactions from alerts, loading, errors, retries, empty states, and mobile layouts. |
+| Issuance, alerts, and audit replay | Timeline controls, unchanged totals after rejection, approval and rejection details, JSON and CSV downloads, and Localnet vault-comparison evidence. |
+| Live updates | SSE reconnection and refreshed snapshots, switch to replay when collection is delayed, visual flow cues, pause, and reduced motion. |
+| Reviewer sandbox | Isolation across browser sessions, successful payout, waiting period, rejection at the line-item limit, auditor cancellation, reset, and access to evidence. |
+| Console security and evidence | Per-response script nonce, blocked unauthorized inline scripts, browser permissions policy, distinct signers in approval records, unchanged heartbeat, one request for finalized transaction evidence, and mobile detail views. |
+| Multisig setup | Squads configuration, signer validation, wallet rejection, wallet and disposable-key signing, comparison with the finalized account, and signature lookup after RPC throttling. |
+| Identity and wallets | Two Keycloak realms, cookies and logout, cross-organization access denial for reads, evidence, SSE and audit, CSRF, SIWS nonce reuse rejection, test key files, and Wallet Standard integration. |
+| Organization administration | Separate administrators, teams, membership, project assignment, grants and revocation, effective permissions and audit history, project-scoped tokens, deduplication, and auditor alert review. |
+| Localnet transactions | Request, approval, and execution by separate accounts; finalized issuance and payout receipts; invoice reconciliation; cancellation and denied re-execution; and rejection of a previous key after on-chain role rotation. |
 
-`console` 프로젝트는 실제 테스트 API와 저장된 재생 자료를 사용한다. 장애·SSE 재접속·Wallet Standard 어댑터·역할 회수 화면의 고정 상태는 제어된 테스트 응답으로 검증한다. 멀티시그는 임시 키의 실제 서명과 Squads 거래 인코딩을 검사하고 Devnet RPC 응답을 브라우저에서 모의한다. `localnet` 프로젝트는 실제 Keycloak·PostgreSQL·Solana 로컬 검증기에서 실행한다. Rust 통합 테스트와 Anchor·Trident는 브라우저와 별도로 원장 및 온체인 불변식을 검사한다.
+The `console` suite uses a test API and stored replay data. Error, SSE reconnection, wallet adapter, and revoked-role UI states use controlled responses. The multisig browser tests check real disposable-key signatures and Squads transaction encoding with mocked Devnet RPC responses. The `localnet` suite uses real Keycloak, PostgreSQL, and a local Solana validator. Rust integration tests, Anchor tests, and Trident separately check ledger and on-chain invariants.
 
-- `corepack pnpm --filter @chainproof/web test`로 콘솔을 실행한다. 기본 테스트 API는 `127.0.0.1:8080`이다.
-- `CHAINPROOF_OPERATOR_SMOKE=1 bash deploy/scripts/smoke-local-identity.sh`로 Localnet을 실행한다. CI와 동일한 SBF 빌드, 수집기 빌드, Next.js 프로덕션 빌드가 필요하다. Localnet 프로젝트에 시험 파일이나 인증 환경변수가 누락되면 실패한다.
-- Actions는 `playwright-console`과 `playwright-localnet`에 JUnit 결과를 보관한다. 로그인·키를 사용하는 Localnet에서는 브라우저 trace, 스크린샷, 비디오 녹화를 끈다.
+- Run `corepack pnpm --filter @chainproof/web test` for the console suite. The default test API is `127.0.0.1:8080`.
+- Run `CHAINPROOF_OPERATOR_SMOKE=1 bash deploy/scripts/smoke-local-identity.sh` for Localnet. It requires the CI-style SBF, indexer, and production Next.js builds. Missing fixtures or identity environment variables cause the project to fail rather than silently skip.
+- The original CI archives JUnit output under `playwright-console` and `playwright-localnet`. For Localnet tests involving logins and keys, browser traces, screenshots, and video recording are disabled.
 
-## 검토한 불변식
+## Reviewed invariants
 
-| 검증 단위 | 확인 내용 |
+| Layer | Verification focus |
 | --- | --- |
-| Anchor와 SPL Token | 프로젝트, 승인 및 금고 PDA의 seed와 소유자, 지갑별 signer, 민팅 권한과 금고 권한 분리, 두 mint·decimals, 고정 수취 계정, 발행과 지급의 원자성, 같은 승인 PDA의 재사용 및 자기 결재 실패. |
-| Trident | 계정 치환, 승인 재사용, signer 조건과 한도 회귀를 실행하고 실제 토큰 잔액과 사용량 불변식을 검사한다. |
-| 원장 | 실패한 CPI를 확정 합계에 넣지 않는다. 중복 수신과 커서 경합, 확정 재조회 및 재시작에서 원장을 한 번만 반영한다. 원본 RPC와 청구 변경 이력을 보존한다. |
-| 기관 API | 서비스가 조직 및 프로젝트를 확인하고, 보호 SSE는 연결 후에도 세션과 현재 권한을 재검사한다. CSRF Origin 및 토큰, 일회성 SIWS, 웹 세션·CLI 회수와 다른 기관 접근 차단을 검증한다. |
-| 배포 | 검증된 main의 이미지 digest 두 개만 승격한다. 로컬과 공개 환경에서 동일 출처의 프록시를 거쳐 SSE 초기 이벤트를 확인한다. |
+| Anchor and SPL Token | Expected PDA derivation and owners, relevant wallet signatures, separate mint and vault authorities, distinct mints and decimals, fixed payout destinations, atomic issuance and payout, and rejection of approval reuse and self-approval. |
+| Trident | Regression coverage for account substitution, approval reuse, signer constraints, limits, token balances, and usage accounting. |
+| Ledger | Failed instructions stay out of finalized totals. Duplicate receipts, competing cursors, repeated finality lookups, and restarts do not double-count a payout. Raw RPC and invoice revisions are retained. |
+| Organization API | Organization and project authorization; protected SSE rechecks the session and current permissions after connection. Tests cover CSRF origin and token checks, one-time SIWS, credential revocation, and denial of cross-organization access. |
+| Deployment | The original deployment promoted two verified images by digest. The initial SSE event was checked through same-origin proxies in local and public environments. |
 
-코드 검토에서 확인한 수정은 단일 승인 안에서의 발행량 검증, 승인 처리 시점과 방식의 분리, 조직별 CLI 범위, 재생만 존재하는 배포의 초기 선택, 실제 Keycloak 프로필 필드 초기화를 포함한다. 공개 환경의 검증 증빙은 배포를 실행한 뒤 대상 URL·프로그램 ID·서명을 포함해 기록한다.
+Review fixes covered issuance quantities per approval, separation of approval processing from execution, organization-specific CLI scopes, initial replay selection for replay-only deployments, and Keycloak profile initialization. Deployment evidence records the URL, program ID, and transaction signatures used at verification time.
 
-## 로컬 실행으로 확인한 결과
+## Recorded local results
 
-- LiteSVM 세 테스트, 실제 `solana-test-validator`의 발행·집행·권한 교체·경합, Trident 1,000회 실행을 통과했다. Anchor에서 다시 생성한 IDL은 저장소의 IDL과 바이트 단위로 일치했다.
-- 실제 로컬 RPC 캡처는 입금 20,000, 설치비 집행 12,000, 계측비 3,000의 확인 중·확정 전환, 추가 500 거부를 재현한다. 거부 뒤 확정 집행 15,000과 금고 5,000을 유지한다. [캡처 원본](../demo/fixtures/busan-localnet-rpc.json)
-- 로컬 Keycloak의 두 realm에서 실제 브라우저 로그인과 교차 조직의 읽기 범위, 로그아웃 후 폐기 세션을 확인했다. 별도 브라우저 운영 테스트에서 다른 계정의 기안·결재가 같은 발행 승인 PDA로 확정됐다.
-- 설치비 결재 이후 독립된 집행 계정의 거래가 로컬 슬롯 2205에서 확정됐다. 금고 20,000→8,000, 수취 계정 0→12,000, 청구서 v1 대사와 세 확정 영수증을 확인했다.
-- 해당 지급 환경을 새 PostgreSQL 데이터베이스에 복원했다. 대사 원시 금액 1,200,000, 원장 이벤트 4건, 경보 3건, 성공 영수증 3건과 네 수집 소스의 서명·확정 슬롯이 원본과 일치했다.
+- Three LiteSVM tests, issuance, payout, role rotation and concurrent execution checks on `solana-test-validator`, and 1,000 Trident runs passed. The regenerated Anchor IDL matched the checked-in IDL byte for byte.
+- The [Localnet RPC capture](../demo/fixtures/busan-localnet-rpc.json) records the 20,000 deposit, 12,000 installation payout, 3,000 metering payout from confirmed to finalized, and the rejected additional 500. The rejected request left settled payouts at 15,000 and the vault balance at 5,000.
+- Browser tests verified both Keycloak realms, organization read boundaries, and session invalidation on logout. In a separate browser operator test, the request and approval from different accounts finalized against the same issuance approval PDA.
+- An independent executor's installation payment finalized at Localnet slot 2205. The vault moved from 20,000 to 8,000, the recipient from zero to 12,000, and the ledger matched invoice version 1 and all three finalized receipts.
+- After restoring that test environment into a fresh PostgreSQL database, the raw reconciled amount (1,200,000), four ledger events, three alerts, three successful receipts, and all four source signatures and finalized slots matched the original.
+
+See the [Devnet self-assessment](judge-audit.txt) for production-independent Devnet evidence and remaining trust assumptions.
