@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.deploy-secrets/
+.next/
+node_modules/
+target/
+.anchor/
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+deploy/.state/
+demo/local-output/
+
+/apps/web/public/review/

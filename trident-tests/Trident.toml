@@ -1,0 +1,6 @@
+[fuzz.metrics]
+enabled = true
+
+[[fuzz.programs]]
+address = "4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ"
+program = "../target/deploy/rwa_control.so"

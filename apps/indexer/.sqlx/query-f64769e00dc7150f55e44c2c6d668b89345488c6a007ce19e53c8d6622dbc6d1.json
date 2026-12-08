@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT signature, verified_slot::text AS \"slot?\", verified_through_slot::text AS \"through?\",\n                   last_rpc_success_at, tracking_started_at, delayed, recovering\n           FROM sync_state WHERE project_id=$1 AND cluster=$2 AND source_address=$3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "signature",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "slot?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "through?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "last_rpc_success_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "tracking_started_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 5,
+        "name": "delayed",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 6,
+        "name": "recovering",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true,
+      null,
+      null,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "f64769e00dc7150f55e44c2c6d668b89345488c6a007ce19e53c8d6622dbc6d1"
+}

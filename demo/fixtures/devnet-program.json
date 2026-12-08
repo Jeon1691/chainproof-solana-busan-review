@@ -1,0 +1,12 @@
+{
+  "cluster": "devnet",
+  "programId": "4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ",
+  "programData": "2auSSMEa1E7CQLmudVBEWKfQuvbeLWEp44pGuwtkiwYQ",
+  "deploySignature": "pJuKcZLDH5izBaapv8heSmyJ4cVTMDkajPL5XXFD7NinKkshKe36szQx1aPo5veWc9TgvK1XpjDDcHCj4aTTuje",
+  "deploymentSlot": "525803231",
+  "sha256": "6df5f959aa6dcee12834464d0778b2123c840e3e7a269e8a0cc916adfc4db07f",
+  "byteLength": 420280,
+  "upgradeAuthorityStatus": "upgradable",
+  "upgradeAuthority": "FajCdS5WNnbRa5cSQK2zxP2NBA67RvafhtX75b8TyjHF",
+  "evidenceSource": "Solana Devnet finalized RPC and program dump"
+}

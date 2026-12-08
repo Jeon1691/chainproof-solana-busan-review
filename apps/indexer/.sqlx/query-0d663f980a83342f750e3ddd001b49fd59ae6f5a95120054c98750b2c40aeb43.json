@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT config AS \"config!: Json<Project>\" FROM projects WHERE id=$1 AND (NOT $2 OR public_demo)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "config!: Json<Project>",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0d663f980a83342f750e3ddd001b49fd59ae6f5a95120054c98750b2c40aeb43"
+}

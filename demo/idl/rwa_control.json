@@ -1,0 +1,1838 @@
+{
+  "address": "4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ",
+  "metadata": {
+    "name": "rwa_control",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "ChainProof RWA issuance and treasury controls"
+  },
+  "instructions": [
+    {
+      "name": "approve_issuance",
+      "discriminator": [
+        132,
+        177,
+        54,
+        241,
+        115,
+        175,
+        154,
+        88
+      ],
+      "accounts": [
+        {
+          "name": "project"
+        },
+        {
+          "name": "issuance_approval",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  115,
+                  115,
+                  117,
+                  97,
+                  110,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "issuance_approval.body.id",
+                "account": "IssuanceApproval"
+              }
+            ]
+          }
+        },
+        {
+          "name": "approver",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "approve_payment",
+      "discriminator": [
+        21,
+        123,
+        195,
+        139,
+        107,
+        141,
+        34,
+        187
+      ],
+      "accounts": [
+        {
+          "name": "project"
+        },
+        {
+          "name": "payment_approval",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "payment_approval.body.id",
+                "account": "PaymentApproval"
+              }
+            ]
+          }
+        },
+        {
+          "name": "approver",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "approve_role_update",
+      "discriminator": [
+        214,
+        38,
+        126,
+        193,
+        88,
+        18,
+        39,
+        22
+      ],
+      "accounts": [
+        {
+          "name": "project"
+        },
+        {
+          "name": "role_update",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  117,
+                  112,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "role_update.id",
+                "account": "RoleUpdate"
+              }
+            ]
+          }
+        },
+        {
+          "name": "approver",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cancel_payment",
+      "discriminator": [
+        217,
+        129,
+        71,
+        37,
+        216,
+        193,
+        38,
+        33
+      ],
+      "accounts": [
+        {
+          "name": "project"
+        },
+        {
+          "name": "payment_approval",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "payment_approval.body.id",
+                "account": "PaymentApproval"
+              }
+            ]
+          }
+        },
+        {
+          "name": "canceller",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "reason_code",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "initialize_project",
+      "discriminator": [
+        69,
+        126,
+        215,
+        37,
+        20,
+        60,
+        73,
+        235
+      ],
+      "accounts": [
+        {
+          "name": "project",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  106,
+                  101,
+                  99,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "requester"
+              },
+              {
+                "kind": "arg",
+                "path": "args.project_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "requester",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "rwa_mint"
+        },
+        {
+          "name": "payment_mint"
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "installation_recipient"
+        },
+        {
+          "name": "metering_recipient"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "InitializeProjectArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "issue",
+      "discriminator": [
+        190,
+        1,
+        98,
+        214,
+        81,
+        99,
+        222,
+        247
+      ],
+      "accounts": [
+        {
+          "name": "project"
+        },
+        {
+          "name": "issuance_approval",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  115,
+                  115,
+                  117,
+                  97,
+                  110,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "issuance_approval.body.id",
+                "account": "IssuanceApproval"
+              }
+            ]
+          }
+        },
+        {
+          "name": "executor",
+          "signer": true
+        },
+        {
+          "name": "rwa_mint",
+          "writable": true
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        },
+        {
+          "name": "mint_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "pay",
+      "discriminator": [
+        119,
+        18,
+        216,
+        65,
+        192,
+        117,
+        122,
+        220
+      ],
+      "accounts": [
+        {
+          "name": "project",
+          "writable": true
+        },
+        {
+          "name": "payment_approval",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "payment_approval.body.id",
+                "account": "PaymentApproval"
+              }
+            ]
+          }
+        },
+        {
+          "name": "executor",
+          "signer": true
+        },
+        {
+          "name": "payment_mint"
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        },
+        {
+          "name": "vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "propose_issuance",
+      "discriminator": [
+        255,
+        118,
+        254,
+        146,
+        223,
+        127,
+        79,
+        147
+      ],
+      "accounts": [
+        {
+          "name": "project"
+        },
+        {
+          "name": "issuance_approval",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  115,
+                  115,
+                  117,
+                  97,
+                  110,
+                  99,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "arg",
+                "path": "id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "proposer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "rwa_mint"
+        },
+        {
+          "name": "recipient"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "document_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "expires_at_slot",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "propose_payment",
+      "discriminator": [
+        102,
+        219,
+        97,
+        51,
+        201,
+        219,
+        247,
+        27
+      ],
+      "accounts": [
+        {
+          "name": "project"
+        },
+        {
+          "name": "payment_approval",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  121,
+                  109,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "arg",
+                "path": "id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "proposer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "payment_mint"
+        },
+        {
+          "name": "recipient"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "document_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "expires_at_slot",
+          "type": "u64"
+        },
+        {
+          "name": "category",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "propose_role_update",
+      "discriminator": [
+        239,
+        41,
+        81,
+        54,
+        11,
+        212,
+        217,
+        199
+      ],
+      "accounts": [
+        {
+          "name": "project"
+        },
+        {
+          "name": "role_update",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  117,
+                  112,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "arg",
+                "path": "id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "proposer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "role",
+          "type": "u8"
+        },
+        {
+          "name": "replacement",
+          "type": "pubkey"
+        },
+        {
+          "name": "expires_at_slot",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_role",
+      "discriminator": [
+        36,
+        223,
+        162,
+        98,
+        168,
+        209,
+        75,
+        151
+      ],
+      "accounts": [
+        {
+          "name": "project",
+          "writable": true
+        },
+        {
+          "name": "role_update",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  111,
+                  108,
+                  101,
+                  95,
+                  117,
+                  112,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "project"
+              },
+              {
+                "kind": "account",
+                "path": "role_update.id",
+                "account": "RoleUpdate"
+              }
+            ]
+          }
+        },
+        {
+          "name": "executor",
+          "signer": true
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "IssuanceApproval",
+      "discriminator": [
+        151,
+        164,
+        141,
+        70,
+        203,
+        49,
+        42,
+        194
+      ]
+    },
+    {
+      "name": "PaymentApproval",
+      "discriminator": [
+        176,
+        40,
+        119,
+        131,
+        100,
+        202,
+        108,
+        146
+      ]
+    },
+    {
+      "name": "Project",
+      "discriminator": [
+        205,
+        168,
+        189,
+        202,
+        181,
+        247,
+        142,
+        19
+      ]
+    },
+    {
+      "name": "RoleUpdate",
+      "discriminator": [
+        214,
+        6,
+        219,
+        62,
+        61,
+        20,
+        165,
+        128
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "IssuanceEvent",
+      "discriminator": [
+        43,
+        67,
+        156,
+        165,
+        15,
+        187,
+        221,
+        160
+      ]
+    },
+    {
+      "name": "PaymentEvent",
+      "discriminator": [
+        132,
+        136,
+        157,
+        119,
+        91,
+        254,
+        225,
+        20
+      ]
+    },
+    {
+      "name": "ProjectInitialized",
+      "discriminator": [
+        222,
+        194,
+        81,
+        9,
+        16,
+        183,
+        224,
+        22
+      ]
+    },
+    {
+      "name": "RoleUpdateEvent",
+      "discriminator": [
+        232,
+        100,
+        227,
+        85,
+        221,
+        126,
+        202,
+        254
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "The signer does not hold the required project role"
+    },
+    {
+      "code": 6001,
+      "name": "SelfApproval",
+      "msg": "A requester cannot approve their own proposal"
+    },
+    {
+      "code": 6002,
+      "name": "ApprovalConsumed",
+      "msg": "The approval has already been consumed"
+    },
+    {
+      "code": 6003,
+      "name": "ApprovalCancelled",
+      "msg": "The approval has been cancelled"
+    },
+    {
+      "code": 6004,
+      "name": "ApprovalExpired",
+      "msg": "The approval is past its expiry slot"
+    },
+    {
+      "code": 6005,
+      "name": "ApprovalRequired",
+      "msg": "The approval is still a proposal"
+    },
+    {
+      "code": 6006,
+      "name": "AlreadyApproved",
+      "msg": "The proposal has already been approved"
+    },
+    {
+      "code": 6007,
+      "name": "AmountMismatch",
+      "msg": "The request amount differs from the approved amount"
+    },
+    {
+      "code": 6008,
+      "name": "RecipientMismatch",
+      "msg": "The recipient token account differs from the approved recipient"
+    },
+    {
+      "code": 6009,
+      "name": "RecipientNotAllowed",
+      "msg": "This token account is not the registered recipient for the category"
+    },
+    {
+      "code": 6010,
+      "name": "MintMismatch",
+      "msg": "This mint is not registered for the request"
+    },
+    {
+      "code": 6011,
+      "name": "ExecutionDelay",
+      "msg": "The approval has not reached its execution slot"
+    },
+    {
+      "code": 6012,
+      "name": "CategoryCapExceeded",
+      "msg": "The payment would exceed the spending category limit"
+    },
+    {
+      "code": 6013,
+      "name": "ProjectCapExceeded",
+      "msg": "The payment would exceed the project spending limit"
+    },
+    {
+      "code": 6014,
+      "name": "InsufficientVaultBalance",
+      "msg": "The vault has insufficient funds"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidVault",
+      "msg": "The project vault does not satisfy its custody policy"
+    },
+    {
+      "code": 6016,
+      "name": "InvalidRwaMint",
+      "msg": "The RWA mint must start with zero supply and the project mint authority"
+    },
+    {
+      "code": 6017,
+      "name": "InvalidMintConfiguration",
+      "msg": "Mints must be distinct, unfrozen classic SPL tokens other than wrapped SOL"
+    },
+    {
+      "code": 6018,
+      "name": "InvalidRoleConfiguration",
+      "msg": "The project roles must be independent valid wallet keys"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidPolicy",
+      "msg": "The project caps, delay, or registered recipients are invalid"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidCategory",
+      "msg": "Unknown spending category"
+    },
+    {
+      "code": 6021,
+      "name": "InvalidRole",
+      "msg": "Unknown project role"
+    },
+    {
+      "code": 6022,
+      "name": "ZeroAmount",
+      "msg": "An amount must be greater than zero"
+    },
+    {
+      "code": 6023,
+      "name": "EmptyIdentifier",
+      "msg": "An identifier or document hash cannot be empty"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidExpiry",
+      "msg": "The proposal expiry must leave room for the minimum execution delay"
+    },
+    {
+      "code": 6025,
+      "name": "StaleApproval",
+      "msg": "The active project roles have changed since this request was made"
+    },
+    {
+      "code": 6026,
+      "name": "RoleUnchanged",
+      "msg": "The requested role change does not change the current key"
+    },
+    {
+      "code": 6027,
+      "name": "ArithmeticOverflow",
+      "msg": "Arithmetic would overflow"
+    },
+    {
+      "code": 6028,
+      "name": "MissingCancellationReason",
+      "msg": "Cancellation requires a nonzero reason code"
+    },
+    {
+      "code": 6029,
+      "name": "SeparateApprovalSlot",
+      "msg": "Approval must be recorded in a later slot than the proposal"
+    }
+  ],
+  "types": [
+    {
+      "name": "ApprovalBody",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "document_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "expires_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "proposer",
+            "type": "pubkey"
+          },
+          {
+            "name": "approver",
+            "type": "pubkey"
+          },
+          {
+            "name": "proposed_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "approved_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "consumed_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "approval_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "ApprovalStatus"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ApprovalStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Proposed"
+          },
+          {
+            "name": "Approved"
+          },
+          {
+            "name": "Consumed"
+          },
+          {
+            "name": "Cancelled"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InitializeProjectArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "approver",
+            "type": "pubkey"
+          },
+          {
+            "name": "executor",
+            "type": "pubkey"
+          },
+          {
+            "name": "auditor",
+            "type": "pubkey"
+          },
+          {
+            "name": "project_cap",
+            "type": "u64"
+          },
+          {
+            "name": "installation_cap",
+            "type": "u64"
+          },
+          {
+            "name": "metering_cap",
+            "type": "u64"
+          },
+          {
+            "name": "delay_slots",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "IssuanceApproval",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "body",
+            "type": {
+              "defined": {
+                "name": "ApprovalBody"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "IssuanceEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "approval",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "document_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "expires_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "actor",
+            "type": "pubkey"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "ApprovalStatus"
+              }
+            }
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentApproval",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "body",
+            "type": {
+              "defined": {
+                "name": "ApprovalBody"
+              }
+            }
+          },
+          {
+            "name": "category",
+            "type": "u8"
+          },
+          {
+            "name": "execute_after_slot",
+            "type": "u64"
+          },
+          {
+            "name": "cancelled_by",
+            "type": "pubkey"
+          },
+          {
+            "name": "cancelled_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "cancellation_reason_code",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PaymentEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "approval",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "document_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "expires_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "actor",
+            "type": "pubkey"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "ApprovalStatus"
+              }
+            }
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "category",
+            "type": "u8"
+          },
+          {
+            "name": "execute_after_slot",
+            "type": "u64"
+          },
+          {
+            "name": "cancellation_reason_code",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Project",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "initializer",
+            "type": "pubkey"
+          },
+          {
+            "name": "requester",
+            "type": "pubkey"
+          },
+          {
+            "name": "approver",
+            "type": "pubkey"
+          },
+          {
+            "name": "executor",
+            "type": "pubkey"
+          },
+          {
+            "name": "auditor",
+            "type": "pubkey"
+          },
+          {
+            "name": "rwa_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "payment_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "rwa_decimals",
+            "type": "u8"
+          },
+          {
+            "name": "payment_decimals",
+            "type": "u8"
+          },
+          {
+            "name": "project_cap",
+            "type": "u64"
+          },
+          {
+            "name": "project_used",
+            "type": "u64"
+          },
+          {
+            "name": "categories",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "SpendCategory"
+                  }
+                },
+                2
+              ]
+            }
+          },
+          {
+            "name": "delay_slots",
+            "type": "u64"
+          },
+          {
+            "name": "approval_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "governance_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProjectInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "project_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "requester",
+            "type": "pubkey"
+          },
+          {
+            "name": "approver",
+            "type": "pubkey"
+          },
+          {
+            "name": "executor",
+            "type": "pubkey"
+          },
+          {
+            "name": "auditor",
+            "type": "pubkey"
+          },
+          {
+            "name": "rwa_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "payment_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoleUpdate",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "role",
+            "type": "u8"
+          },
+          {
+            "name": "old_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "replacement",
+            "type": "pubkey"
+          },
+          {
+            "name": "proposer",
+            "type": "pubkey"
+          },
+          {
+            "name": "approver",
+            "type": "pubkey"
+          },
+          {
+            "name": "proposed_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "approved_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "execute_after_slot",
+            "type": "u64"
+          },
+          {
+            "name": "expires_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "consumed_at_slot",
+            "type": "u64"
+          },
+          {
+            "name": "governance_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "ApprovalStatus"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RoleUpdateEvent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "project",
+            "type": "pubkey"
+          },
+          {
+            "name": "role_update",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "role",
+            "type": "u8"
+          },
+          {
+            "name": "old_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "replacement",
+            "type": "pubkey"
+          },
+          {
+            "name": "actor",
+            "type": "pubkey"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "ApprovalStatus"
+              }
+            }
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "execute_after_slot",
+            "type": "u64"
+          },
+          {
+            "name": "expires_at_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SpendCategory",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "cap",
+            "type": "u64"
+          },
+          {
+            "name": "used",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}

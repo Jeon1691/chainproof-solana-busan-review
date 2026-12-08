@@ -1,0 +1,11 @@
+{
+  "name": "chainproof-solana",
+  "private": true,
+  "packageManager": "pnpm@10.34.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0"
+  }
+}

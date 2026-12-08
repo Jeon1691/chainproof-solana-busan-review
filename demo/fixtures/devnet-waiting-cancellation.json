@@ -1,0 +1,25 @@
+{
+  "network": "devnet",
+  "projectId": "busan-demo",
+  "approvalId": "570c0f0d5cd6f70c3f491bf359a1daff9e67fe28f08d7068ad4b285207722258",
+  "approvalAccount": "AZz4BdPVtZvXzdB8RK8EpNRJ4c8fZiBJ3gQ1JUrenwUp",
+  "amountRaw": "10000",
+  "proposal": "2UtYpxH84D3yetyYieGWG3SnfGNRTosLKSfrB7qsCF6kTg4E9fU3aqqNrJK3CBJ6ehvm791kvdZ15AmFwe6azKhV",
+  "proposalSlot": 525827067,
+  "approval": "s7mqszEFP7nLjvvntWQw7dFvSo3dxCrPXequLsAry9M1c7Kcft5FaBpq2xunBqCbUm2vEFzVt5QUBAdic4GNodP",
+  "approvalSlot": 525827072,
+  "eligibleSlot": 525827222,
+  "cancellation": "3ZUeFZzygCLp4AyyVA9fkyxWg3DMfXrvTbnj7ie5emcyTM76xWPS6SMnrYcKp2A1E2bo2TsapMfr9wAGorrx3uvH",
+  "cancellationSlot": 525827202,
+  "vaultBeforeRaw": "500000",
+  "vaultAfterRaw": "500000",
+  "publicWaitingAlert": {
+    "observedAt": "2026-11-24T14:56:47.640Z",
+    "revision": "1225",
+    "verifiedSlot": "525827128",
+    "alertId": "devnet:s7mqszEFP7nLjvvntWQw7dFvSo3dxCrPXequLsAry9M1c7Kcft5FaBpq2xunBqCbUm2vEFzVt5QUBAdic4GNodP:0:outer:execution_wait",
+    "reasonCode": "execution_wait",
+    "proposer": "4Ak8iDnVjKryXmzrq1nfkVjr1j5RhiJQKPEi6Bt5s4qW",
+    "approver": "4UjJXBs9tXkMc29egKrcH77H7By8Bb3BCkc67yi3UkUR"
+  }
+}

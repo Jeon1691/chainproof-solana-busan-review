@@ -1,0 +1,34 @@
+{
+  "network": "devnet",
+  "programId": "4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ",
+  "programData": "2auSSMEa1E7CQLmudVBEWKfQuvbeLWEp44pGuwtkiwYQ",
+  "previousAuthority": "FajCdS5WNnbRa5cSQK2zxP2NBA67RvafhtX75b8TyjHF",
+  "squadsProgram": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+  "multisig": "Cw2Tth8wa75NcPfs3zxR9seds3xugRPwjvyJyQn8FLmu",
+  "vault": "7jo6TNDSjn2tX8jb3UpwcS4xzPA2oTaJW63rxzhqSDPZ",
+  "vaultIndex": 0,
+  "creationSignature": "XpKWicedB7QTB5X3RihuDG9uYQWybXtvsPBuXrKJMLYDA2UrfbxYmv9ySVbmPZYXpQZRaeR2NZnh4Tv5v9yxSUM",
+  "creationSlot": 525821710,
+  "threshold": 2,
+  "timeLockSeconds": 86400,
+  "configAuthority": null,
+  "members": [
+    {
+      "address": "7h9Cj6Re9UkFrqVKtmL81AY9zxEPWVg1dr287k6HZxuk",
+      "permissionsMask": 7
+    },
+    {
+      "address": "CxoVQs5oYEHtHRneR5FX69YW3sz5z5WxrgYHg6rBs2jC",
+      "permissionsMask": 7
+    },
+    {
+      "address": "GjZnB3wSnK9wKTn2qCsemNW6436uHSE3gLhnNbnG8495",
+      "permissionsMask": 7
+    }
+  ],
+  "transferSignature": "36cPRmT77ZqTMX59MWmfTBQx66WCHdik8CYqREfyVrezHVSubDMTKqnzpWHfrU8aXtVMVGGNUDnVQvqqwT6dpCQ8",
+  "transferSlot": 525821843,
+  "deployedSlot": 525803231,
+  "programSha256": "6df5f959aa6dcee12834464d0778b2123c840e3e7a269e8a0cc916adfc4db07f",
+  "programByteLength": 420280
+}

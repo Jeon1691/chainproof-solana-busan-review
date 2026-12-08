@@ -1,0 +1,36 @@
+{
+  "network": "devnet",
+  "program": "4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ",
+  "scenarios": {
+    "payment": {
+      "signature": "2PbYNAeeP7rwvthXWDUeWBKfYTTxa87Wgjq2YUWf5XjtDamMKc4NpmQj45ap5TVUWeZbeBzZjz4AMYAeDrdRYihW",
+      "slot": 525803849,
+      "error": null
+    },
+    "limit": {
+      "signature": "5ovGN8z6ekaxMsStQfEUAPLSwD5RpouTQQe1kNGtM4zHpLKpGdicR2S4kkYi3otjRQJPTkdbYXxHsNJZZwE1zDDY",
+      "slot": 525804181,
+      "error": 6012
+    },
+    "cancel": {
+      "signature": "3ZUeFZzygCLp4AyyVA9fkyxWg3DMfXrvTbnj7ie5emcyTM76xWPS6SMnrYcKp2A1E2bo2TsapMfr9wAGorrx3uvH",
+      "slot": 525827202,
+      "error": null
+    },
+    "selfApproval": {
+      "signature": "2QqBCnERRMbGG6B5V3zGNPtQaQ5d4e4monJU26BMPbt4PTigmVojCQ3Ca2V4pwArNHxVTXoHo5C7XsFm7KHf7pGy",
+      "slot": 525949216,
+      "error": 6001
+    },
+    "allowlist": {
+      "signature": "ntfcHL7qKmi1WYdvWGbePSgmkMLTGfLLX1JH81tUtDFfgetxaF44Ag635oR2MKHhXS5i81V6YofSHAD8RBQDn3r",
+      "slot": 525949314,
+      "error": 6009
+    },
+    "reuse": {
+      "signature": "2m2NmCBULzWbXHRMjebUvqtzv9KTL6jLrXEFHmAarumd4yYfgNm8ougrAsBg98uSAoAvmgMwXyf1iTopke9bF4Gc",
+      "slot": 525949327,
+      "error": 6002
+    }
+  }
+}

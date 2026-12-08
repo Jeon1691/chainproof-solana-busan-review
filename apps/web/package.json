@@ -1,0 +1,37 @@
+{
+  "name": "@chainproof/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test --project=console",
+    "test:localnet": "playwright test --project=localnet"
+  },
+  "dependencies": {
+    "@chainproof/clients": "workspace:*",
+    "@fontsource/gowun-batang": "5.3.0",
+    "@solana/kit": "8.6.0",
+    "@solana/wallet-standard-features": "1.5.0",
+    "@solana/web3.js": "1.99.0",
+    "@sqds/multisig": "2.1.4",
+    "@wallet-standard/app": "1.1.1",
+    "@wallet-standard/features": "1.1.1",
+    "bs58": "6.0.0",
+    "lucide-react": "1.79.0",
+    "next": "16.4.6",
+    "pretendard": "1.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

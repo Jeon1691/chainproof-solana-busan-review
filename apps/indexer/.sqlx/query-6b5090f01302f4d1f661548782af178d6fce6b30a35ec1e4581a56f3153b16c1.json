@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT e.event AS \"event!: Json<LedgerEvent>\", CASE WHEN $2 THEN t.response_body ELSE NULL END AS \"response_body?\"\n         FROM ledger_events e JOIN raw_transactions t ON t.id=e.raw_transaction_id\n         WHERE e.project_id=$1\n           AND ((e.commitment='confirmed' AND NOT $3) OR (e.commitment='finalized' AND t.slot <= $4::text::numeric))\n         UNION ALL\n         SELECT history.event, CASE WHEN $2 THEN last_confirmed.response_body ELSE NULL END\n         FROM observed_transactions o\n         JOIN raw_transactions finalized ON finalized.id=o.raw_transaction_id\n         JOIN LATERAL (\n             SELECT t.id, t.response_body\n             FROM raw_transactions t\n             WHERE t.cluster=finalized.cluster AND t.signature=finalized.signature AND t.commitment='confirmed'\n               AND EXISTS (SELECT 1 FROM event_observations history WHERE history.project_id=o.project_id AND history.raw_transaction_id=t.id)\n             ORDER BY t.id DESC LIMIT 1\n         ) last_confirmed ON true\n         JOIN event_observations history ON history.project_id=o.project_id AND history.raw_transaction_id=last_confirmed.id\n         WHERE o.project_id=$1 AND o.commitment='finalized' AND NOT $3\n           AND ($4::text IS NULL OR finalized.slot > $4::text::numeric)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "event!: Json<LedgerEvent>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "response_body?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bool",
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "6b5090f01302f4d1f661548782af178d6fce6b30a35ec1e4581a56f3153b16c1"
+}

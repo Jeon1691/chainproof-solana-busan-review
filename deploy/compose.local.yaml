@@ -1,0 +1,11 @@
+services:
+  postgres:
+    ports: ["127.0.0.1:15432:5432"]
+  keycloak:
+    ports: ["127.0.0.1:8180:8180"]
+    environment:
+      KC_HOSTNAME_STRICT: "true"
+  indexer:
+    ports: ["127.0.0.1:8080:8080"]
+  web:
+    ports: ["127.0.0.1:3000:3000"]

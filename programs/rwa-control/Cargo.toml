@@ -1,0 +1,28 @@
+[package]
+name = "rwa-control"
+version = "0.1.0"
+edition = "2021"
+description = "ChainProof RWA issuance and treasury controls"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "rwa_control"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "=0.32.1"
+solana-curve25519 = "=2.3.13"
+anchor-spl = { version = "=0.32.1", default-features = false, features = ["token", "token_2022"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

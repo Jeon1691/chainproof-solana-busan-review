@@ -1,0 +1,5 @@
+packages:
+  - apps/web
+  - packages/clients/ts
+  - demo
+  - tests/program

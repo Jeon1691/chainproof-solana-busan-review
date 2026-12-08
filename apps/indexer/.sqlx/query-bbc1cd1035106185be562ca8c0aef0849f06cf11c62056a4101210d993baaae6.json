@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n                             SELECT 1 FROM observed_transactions o JOIN raw_transactions t ON t.id=o.raw_transaction_id\n                             WHERE o.project_id=$1 AND o.signature=$2 AND o.commitment='finalized' AND t.slot=$3::text::numeric\n                           ) AS \"saved!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "saved!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bbc1cd1035106185be562ca8c0aef0849f06cf11c62056a4101210d993baaae6"
+}

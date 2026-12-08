@@ -1,0 +1,8 @@
+{
+  "projectId": "busan-demo",
+  "documentId": "BUSAN-ISSUE-001",
+  "description": "부산 물류센터 에너지 절감 설비 테스트 토큰 발행 승인 근거",
+  "amountRaw": "1000",
+  "decimals": 0,
+  "unit": "RWA"
+}

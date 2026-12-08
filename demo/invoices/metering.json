@@ -1,0 +1,9 @@
+{
+  "projectId": "busan-demo",
+  "documentId": "BUSAN-METER-001",
+  "categoryId": "metering",
+  "description": "부산 물류센터 설비 계측 가상 청구서",
+  "amountRaw": "300000",
+  "decimals": 2,
+  "unit": "TEST-USD"
+}

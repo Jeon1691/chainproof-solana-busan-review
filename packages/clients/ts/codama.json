@@ -1,0 +1,13 @@
+{
+  "idl": "../../../demo/idl/rwa_control.json",
+  "scripts": {
+    "ts": {
+      "from": "@codama/renderers-js",
+      "args": ["."]
+    },
+    "rust": {
+      "from": "@codama/renderers-rust",
+      "args": ["../rust", { "anchorTraits": false, "formatCode": true, "syncCargoToml": true }]
+    }
+  }
+}

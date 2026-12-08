@@ -1,0 +1,111 @@
+name: chainproof
+services:
+  postgres:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: chainproof
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/00-roles.sh:/docker-entrypoint-initdb.d/00-roles.sh:ro
+    secrets: [db_admin_password, db_runtime_password, db_migration_password, idp_db_password]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d chainproof"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.6.4
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        export KC_DB_PASSWORD="$$(cat /run/secrets/idp_db_password)"
+        exec /opt/keycloak/bin/kc.sh start --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/chainproof_idp
+      KC_DB_USERNAME: chainproof_idp
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_PORT: "8180"
+      KC_HOSTNAME: ${KEYCLOAK_ORIGIN:-http://localhost:8180}
+      KC_HEALTH_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+    volumes:
+      - ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/realms:/opt/keycloak/data/import:ro
+    secrets: [idp_db_password]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+  indexer:
+    image: ${INDEXER_IMAGE:-chainproof-indexer:local}
+    build:
+      context: ..
+      dockerfile: deploy/indexer.Dockerfile
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export DATABASE_URL="$$(cat /run/secrets/db_runtime_url)"
+        export DATABASE_MIGRATION_URL="$$(cat /run/secrets/db_migration_url)"
+        export SOLANA_RPC_URL="$$(cat /run/secrets/solana_rpc_url)"
+        exec /usr/local/bin/chainproof-indexer
+    environment:
+      INDEXER_LISTEN: 0.0.0.0:8080
+      CHAINPROOF_ORIGIN: ${CHAINPROOF_ORIGIN:-http://localhost:3000}
+      CHAINPROOF_OIDC_BACKCHANNEL: http://keycloak:8180
+      CHAINPROOF_LIVE_CONFIG: ${CHAINPROOF_LIVE_CONFIG:-}
+      CHAINPROOF_LIVE_CONFIGS: ${CHAINPROOF_LIVE_CONFIGS:-}
+      CHAINPROOF_DEVNET_FALLBACK_RPC: ${CHAINPROOF_DEVNET_FALLBACK_RPC:-}
+      CHAINPROOF_REPLAY_FIXTURE: ${CHAINPROOF_REPLAY_FIXTURE:-}
+      SQLX_OFFLINE: "true"
+    volumes:
+      - ${CHAINPROOF_CONFIG_DIR:-../demo/fixtures}:/config:ro
+    secrets: [db_runtime_url, db_migration_url, solana_rpc_url]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  web:
+    image: ${WEB_IMAGE:-chainproof-web:local}
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    environment:
+      CHAINPROOF_API_ORIGIN: http://indexer:8080
+      HOSTNAME: 0.0.0.0
+    depends_on:
+      indexer:
+        condition: service_healthy
+    restart: unless-stopped
+  cloudflared:
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:2026.11.0
+    command: ["tunnel", "--config", "/etc/cloudflared/config.yml", "--disable-path-normalization=false", "run"]
+    volumes:
+      - ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/cloudflared:/etc/cloudflared:ro
+    depends_on: [web, keycloak]
+    restart: unless-stopped
+volumes:
+  pgdata:
+secrets:
+  db_admin_password:
+    file: ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/db_admin_password
+  db_runtime_password:
+    file: ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/db_runtime_password
+  db_runtime_url:
+    file: ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/db_runtime_url
+  db_migration_password:
+    file: ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/db_migration_password
+  db_migration_url:
+    file: ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/db_migration_url
+  idp_db_password:
+    file: ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/idp_db_password
+  solana_rpc_url:
+    file: ${CHAINPROOF_SECRET_DIR:-../.deploy-secrets}/solana_rpc_url

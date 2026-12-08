@@ -1,0 +1,77 @@
+{
+  "project": {
+    "projectId": "busan-demo",
+    "cluster": "devnet",
+    "publicDemo": true,
+    "program": "4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ",
+    "projectAccount": "6p6i3DR4p9QMVW63gEjMPFWiKSuMm6R7P1mJx4VRRKrn",
+    "vaultAccount": "3Pqe9fN6nJJ9RNhjbzoeuQQT2FjVHtSxKnUQz4XPhTLk",
+    "paymentMint": "5YyAaMbpBjBrmBRK6vm4ZV3SBC5U6qGKMWav29fNGcLo",
+    "paymentDecimals": 2,
+    "rwaMint": "5ZX5m19LxHMUJQf8YiCZPhwFMYWr6vbza3ma7BcHymK8",
+    "rwaDecimals": 0,
+    "sources": [
+      {
+        "address": "4oi131hax2xQt7scxER246reP4rrGHCwAh42w5oWV4mJ",
+        "seedSignature": "ieMBd26m9c1iwvjLdNemPjbjky6FFY26LmA3oXgQQd8zkrEiYKUZxf6gpMeBji441nVAS4Sgr831kQuPPSDhFqE"
+      },
+      {
+        "address": "3Pqe9fN6nJJ9RNhjbzoeuQQT2FjVHtSxKnUQz4XPhTLk",
+        "seedSignature": "ieMBd26m9c1iwvjLdNemPjbjky6FFY26LmA3oXgQQd8zkrEiYKUZxf6gpMeBji441nVAS4Sgr831kQuPPSDhFqE"
+      },
+      {
+        "address": "5ZX5m19LxHMUJQf8YiCZPhwFMYWr6vbza3ma7BcHymK8",
+        "seedSignature": "5tvwTKZFtuoPvXfzqJBvE4CBhE6xZSg4eEFi7YeXsWwULCXi9fCHvM9kjLj6Mn6p8CmKYbinadfSXaNuUVZGhsi5"
+      },
+      {
+        "address": "5YyAaMbpBjBrmBRK6vm4ZV3SBC5U6qGKMWav29fNGcLo",
+        "seedSignature": "5tvwTKZFtuoPvXfzqJBvE4CBhE6xZSg4eEFi7YeXsWwULCXi9fCHvM9kjLj6Mn6p8CmKYbinadfSXaNuUVZGhsi5"
+      }
+    ],
+    "auditAccounts": [
+      "5ZX5m19LxHMUJQf8YiCZPhwFMYWr6vbza3ma7BcHymK8",
+      "5YyAaMbpBjBrmBRK6vm4ZV3SBC5U6qGKMWav29fNGcLo"
+    ],
+    "spendCap": 2000000,
+    "initialVaultBalance": 0,
+    "paymentDelaySlots": 150,
+    "categories": [
+      {
+        "categoryId": "installation",
+        "cap": 1200000,
+        "recipients": [
+          "FPGRPCXTvuhknU8Zft9iUCaftWv4UpJUwnjeNDd6ALX2"
+        ]
+      },
+      {
+        "categoryId": "metering",
+        "cap": 300000,
+        "recipients": [
+          "DZyUdkZPUUqueZrLGP8H1Pbt7cWxPzhogpSKHUo4UFZS"
+        ]
+      }
+    ]
+  },
+  "invoices": [
+    {
+      "projectId": "busan-demo",
+      "paymentId": "f62acb41daf4aeee55dbbbb45cc01f27fea163541a7715f3787572a085093bc4",
+      "categoryId": "installation",
+      "recipientAccount": "FPGRPCXTvuhknU8Zft9iUCaftWv4UpJUwnjeNDd6ALX2",
+      "mint": "5YyAaMbpBjBrmBRK6vm4ZV3SBC5U6qGKMWav29fNGcLo",
+      "amountRaw": "1200000",
+      "documentHash": "a18554ec2d04a780ced5be1a74c9dc2161f2749accb67b1d74143d3a43ec91ba",
+      "version": 1
+    },
+    {
+      "projectId": "busan-demo",
+      "paymentId": "87878c61af08ce72df96dd860fbb4eaa5169af0ebb6f4bbfaca1406c97d199dd",
+      "categoryId": "metering",
+      "recipientAccount": "DZyUdkZPUUqueZrLGP8H1Pbt7cWxPzhogpSKHUo4UFZS",
+      "mint": "5YyAaMbpBjBrmBRK6vm4ZV3SBC5U6qGKMWav29fNGcLo",
+      "amountRaw": "300000",
+      "documentHash": "c8f355defea4f91af62893bb7c5952b322a2bb966f6bda928f04a90caedd0df2",
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT config AS \"config!: Json<Project>\", revision FROM projects WHERE id=$1 AND (NOT $2 OR public_demo)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "config!: Json<Project>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "revision",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "7460cd41eefa5aabda8f1912116238c2e0608c2870afff2cc1439bf54f945799"
+}
